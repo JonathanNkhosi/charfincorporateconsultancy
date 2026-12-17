@@ -1,0 +1,19 @@
+Website photo sources
+
+Hero images supplied by the client:
+- images/hero-legal.png — legal practitioners slide
+- images/hero-consultancy.png — consultancy slide
+- images/legal-card.png and images/consultancy-card.png — the same supplied images on the home-page entity cards
+
+The photos below are from Unsplash and are listed as free to use under the Unsplash License.
+
+- Business meeting and consultancy sections: Vitaly Gariev
+  https://unsplash.com/photos/two-businessmen-talking-in-a-modern-office-setting-OAD0JlMy0zo
+- Investment advisory: Vitaly Gariev
+  https://unsplash.com/photos/two-businessmen-in-a-meeting-with-coffee-c9rttLPYNWA
+- Mining section: Pius Quainoo, mining site in Obuasi, Ghana
+  https://unsplash.com/photos/a-large-building-in-a-field-bzGe2XQcDo0
+- Legal introduction: Sasun Bughdaryan
+  https://unsplash.com/photos/wooden-gavel-resting-on-a-dark-surface-next-to-book-FaTLrG5-ViE
+- Courtroom/legal card: Rai Singh Uriarte
+  https://unsplash.com/photos/a-courtroom-with-a-large-wooden-bench-ZV0kXnONoHo

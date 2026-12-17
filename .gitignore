@@ -1,0 +1,5 @@
+.edge-cdp-review/
+__pycache__/
+*.pyc
+.env
+node_modules/
