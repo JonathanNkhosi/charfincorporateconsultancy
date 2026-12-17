@@ -6,7 +6,15 @@ const loader = $('#site-loader');
 
 if (loader) {
   const startedAt = performance.now();
-  const minimumTime = calm ? 150 : 750;
+  let isFirstVisit = false;
+  try {
+    isFirstVisit = !sessionStorage.getItem('charfin-welcomed');
+    if (isFirstVisit) sessionStorage.setItem('charfin-welcomed', 'true');
+  } catch {}
+  loader.classList.toggle('welcome', isFirstVisit);
+  const minimumTime = isFirstVisit ? 2200 : 850;
+  const loaderStatus = $('.loader-status');
+  if (loaderStatus) loaderStatus.textContent = isFirstVisit ? 'Preparing your page' : 'Loading your page';
   let dismissed = false;
 
   const dismissLoader = () => {
@@ -16,7 +24,10 @@ if (loader) {
 
     setTimeout(() => {
       loader.classList.add('is-hidden');
-      setTimeout(() => loader.remove(), 500);
+      setTimeout(() => {
+        loader.remove();
+        window.dispatchEvent(new Event('charfin:loader-hidden'));
+      }, 500);
     }, delay);
   };
 
@@ -77,7 +88,12 @@ if (slides.length) {
 
   const show = (index) => {
     n = (index + slides.length) % slides.length;
-    slides.forEach((slide, position) => slide.classList.toggle('on', position === n));
+    slides.forEach((slide, position) => {
+      slide.classList.remove('copy-enter');
+      slide.classList.toggle('on', position === n);
+    });
+    void slides[n].offsetWidth;
+    slides[n].classList.add('copy-enter');
     dots.forEach((dot, position) => dot.setAttribute('aria-current', position === n));
   };
 
@@ -110,10 +126,19 @@ if (slides.length) {
   pause.classList.toggle('is-paused', paused);
   pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
 
-  hero.onmouseenter = hero.onfocusin = stop;
-  hero.onmouseleave = hero.onfocusout = play;
-  show(0);
-  play();
+  hero.onfocusin = stop;
+  hero.onfocusout = play;
+  const startSlides = () => {
+    setTimeout(() => {
+      show(0);
+      play();
+    }, loader ? 700 : 0);
+  };
+  if (loader && document.body.contains(loader)) {
+    window.addEventListener('charfin:loader-hidden', startSlides, { once: true });
+  } else {
+    startSlides();
+  }
 }
 
 const form = $('form');
