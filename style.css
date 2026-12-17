@@ -118,7 +118,7 @@ summary { font: 1.3rem Marcellus, serif; cursor: pointer; }
 .slide > * { grid-area: 1/1; }
 .bg { min-height: 560px; background-color: #4a4541; color: #ddd; align-content: start; transform: scale(1); transition: transform 8s linear; }
 .on .bg { transform: scale(1.035); }
-.copy { z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px max(24px, calc((100% - 1070px) / 2)) 90px; background: linear-gradient(90deg, #000b, #0004); color: #fff; }
+.copy { z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px max(24px, calc((100% - 1070px) / 2)) 90px; background: linear-gradient(90deg, #000d 0%, #000b 42%, #0006 72%, #0002 100%); color: #fff; text-shadow: 0 2px 14px #000c; }
 .copy h1, .copy h2 { color: #fff; max-width: 16ch; font-size: clamp(2rem, 5vw, 3.6rem); }
 .copy > * { opacity: 0; transition: opacity .75s ease, transform .85s cubic-bezier(.2, .7, .2, 1); }
 .copy > p:first-child, .copy > p:nth-of-type(2) { transform: translateX(-38px); }
@@ -220,7 +220,7 @@ main { overflow-x: clip; }
   .hero, .slide { width: 100%; min-width: 0; }
   .hero { min-height: 100vh; min-height: 100svh; overflow: hidden; }
   .bg { min-height: 100vh; min-height: 100svh; background-position: center; transition-duration: 7s; }
-  .copy { width: 100%; min-width: 0; justify-content: center; align-items: center; padding: max(92px, calc(env(safe-area-inset-top) + 76px)) 22px max(104px, calc(env(safe-area-inset-bottom) + 88px)); background: linear-gradient(180deg, #0008 0%, #0005 42%, #000b 100%); text-align: center; }
+  .copy { width: 100%; min-width: 0; justify-content: center; align-items: center; padding: max(92px, calc(env(safe-area-inset-top) + 76px)) 22px max(104px, calc(env(safe-area-inset-bottom) + 88px)); background: linear-gradient(180deg, #000c 0%, #000a 38%, #000d 70%, #000e 100%); text-align: center; text-shadow: 0 2px 16px #000f; }
   .copy > p:first-child { margin-bottom: 18px; }
   .copy h1, .copy h2 { width: 100%; max-width: 100%; min-width: 0; color: #fff; white-space: normal; overflow-wrap: anywhere; margin-bottom: 24px; font-size: clamp(1.9rem, 8vw, 2.45rem); line-height: 1.12; text-wrap: balance; text-shadow: 0 1px 12px #0007; }
   .copy p { max-width: 36ch; margin: 0 0 24px; font-size: 1.05rem; line-height: 1.52; }
