@@ -129,7 +129,8 @@ summary { font: 1.3rem Marcellus, serif; cursor: pointer; }
 @keyframes copy-enter-left { from { opacity: 0; transform: translateX(-38px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes copy-enter-top { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes copy-enter-bottom { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-.copy-enter .copy::before { animation: overlay-enter .45s .1s ease both; }
+.hero.overlay-launch .copy-enter .copy::before { animation: overlay-enter .45s .1s ease both; }
+.hero.overlay-ready .copy::before { opacity: 1; }
 .copy-enter .copy > p:first-child { animation: copy-enter-left 1.1s .1s cubic-bezier(.22, 1, .36, 1) both; }
 .copy-enter .copy > h1, .copy-enter .copy > h2 { animation: copy-enter-top 1.2s .38s cubic-bezier(.22, 1, .36, 1) both; }
 .copy-enter .copy > p:nth-of-type(2) { animation: copy-enter-left 1.2s .7s cubic-bezier(.22, 1, .36, 1) both; }

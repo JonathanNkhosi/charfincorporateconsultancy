@@ -82,6 +82,7 @@ if (slides.length) {
   let n = 0;
   let paused = calm;
   let timer;
+  let hasStarted = false;
   const dots = $$('.dot');
   const hero = $('.hero');
   const pause = $('.pause');
@@ -92,8 +93,22 @@ if (slides.length) {
       slide.classList.remove('copy-enter');
       slide.classList.toggle('on', position === n);
     });
+    const isInitialSlide = !hasStarted;
+    if (isInitialSlide) {
+      hasStarted = true;
+      hero.classList.add('overlay-launch');
+    } else {
+      hero.classList.remove('overlay-launch');
+      hero.classList.add('overlay-ready');
+    }
     void slides[n].offsetWidth;
     slides[n].classList.add('copy-enter');
+    if (isInitialSlide) {
+      setTimeout(() => {
+        hero.classList.remove('overlay-launch');
+        hero.classList.add('overlay-ready');
+      }, 600);
+    }
     dots.forEach((dot, position) => dot.setAttribute('aria-current', position === n));
   };
 
