@@ -118,15 +118,18 @@ summary { font: 1.3rem Marcellus, serif; cursor: pointer; }
 .slide > * { grid-area: 1/1; }
 .bg { min-height: 560px; background-color: #4a4541; color: #ddd; align-content: start; transform: scale(1); transition: transform 8s linear; }
 .on .bg { transform: scale(1.035); }
-.copy { z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px max(24px, calc((100% - 1070px) / 2)) 90px; background: linear-gradient(90deg, #000d 0%, #000b 42%, #0006 72%, #0002 100%); color: #fff; text-shadow: 0 2px 14px #000c; }
+.copy { position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px max(24px, calc((100% - 1070px) / 2)) 90px; color: #fff; text-shadow: 0 2px 14px #000c; }
+.copy::before { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, #000d 0%, #000b 42%, #0006 72%, #0002 100%); content: ''; opacity: 0; pointer-events: none; }
 .copy h1, .copy h2 { color: #fff; max-width: 16ch; font-size: clamp(2rem, 5vw, 3.6rem); }
-.copy > * { opacity: 0; transition: opacity .75s ease, transform .85s cubic-bezier(.2, .7, .2, 1); }
+.copy > * { position: relative; z-index: 1; opacity: 0; transition: opacity .75s ease, transform .85s cubic-bezier(.2, .7, .2, 1); }
 .copy > p:first-child, .copy > p:nth-of-type(2) { transform: translateX(-38px); }
 .copy > h1, .copy > h2 { transform: translateY(-34px); }
 .copy > .btn { transform: translateY(30px); }
+@keyframes overlay-enter { to { opacity: 1; } }
 @keyframes copy-enter-left { from { opacity: 0; transform: translateX(-38px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes copy-enter-top { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes copy-enter-bottom { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.copy-enter .copy::before { animation: overlay-enter .45s .1s ease both; }
 .copy-enter .copy > p:first-child { animation: copy-enter-left 1.1s .1s cubic-bezier(.22, 1, .36, 1) both; }
 .copy-enter .copy > h1, .copy-enter .copy > h2 { animation: copy-enter-top 1.2s .38s cubic-bezier(.22, 1, .36, 1) both; }
 .copy-enter .copy > p:nth-of-type(2) { animation: copy-enter-left 1.2s .7s cubic-bezier(.22, 1, .36, 1) both; }
@@ -220,7 +223,8 @@ main { overflow-x: clip; }
   .hero, .slide { width: 100%; min-width: 0; }
   .hero { min-height: 100vh; min-height: 100svh; overflow: hidden; }
   .bg { min-height: 100vh; min-height: 100svh; background-position: center; transition-duration: 7s; }
-  .copy { width: 100%; min-width: 0; justify-content: center; align-items: center; padding: max(92px, calc(env(safe-area-inset-top) + 76px)) 22px max(104px, calc(env(safe-area-inset-bottom) + 88px)); background: linear-gradient(180deg, #000c 0%, #000a 38%, #000d 70%, #000e 100%); text-align: center; text-shadow: 0 2px 16px #000f; }
+  .copy { width: 100%; min-width: 0; justify-content: center; align-items: center; padding: max(92px, calc(env(safe-area-inset-top) + 76px)) 22px max(104px, calc(env(safe-area-inset-bottom) + 88px)); text-align: center; text-shadow: 0 2px 16px #000f; }
+  .copy::before { background: linear-gradient(180deg, #000c 0%, #000a 38%, #000d 70%, #000e 100%); }
   .copy > p:first-child { margin-bottom: 18px; }
   .copy h1, .copy h2 { width: 100%; max-width: 100%; min-width: 0; color: #fff; white-space: normal; overflow-wrap: anywhere; margin-bottom: 24px; font-size: clamp(1.9rem, 8vw, 2.45rem); line-height: 1.12; text-wrap: balance; text-shadow: 0 1px 12px #0007; }
   .copy p { max-width: 36ch; margin: 0 0 24px; font-size: 1.05rem; line-height: 1.52; }
@@ -255,6 +259,8 @@ main { overflow-x: clip; }
   .loader-brands .logo { animation: none; }
   .loader-welcome, .loader-tagline, .loader-status { animation: none !important; }
   .loader-track span { animation: none; }
+  .copy-enter .copy::before { animation: none !important; }
+  .on .copy::before { opacity: 1; }
   .copy-enter .copy > * { animation: none !important; }
   .on .copy > * { opacity: 1; transform: none; }
   .js [data-a] { opacity: 1; transform: none; clip-path: none; }
